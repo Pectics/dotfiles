@@ -8,3 +8,7 @@ README.md
 .config/.etc/mihoto.toml
 {{- end }}
 
+{{- if not .features.docker_swarm_manager }}
+.config/.opt/stacks
+{{- end }}
+
