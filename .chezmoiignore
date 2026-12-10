@@ -1,9 +1,5 @@
 README.md
 
-{{- if not .features.codex }}
-.codex/**
-{{- end }}
-
 {{- if not .features.mihoto }}
 .config/.etc/mihoto.toml
 {{- end }}
