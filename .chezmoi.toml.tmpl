@@ -11,15 +11,15 @@ apply = true
 autoCommit = true
 autoPush = true
 
-{{- $mihoto := promptBoolOnce . "features.mihoto.enable" "· Enable mihoto" false }}
 [data.features.mihoto]
+{{- $mihoto := promptBoolOnce . "features.mihoto.enable" "· Enable mihoto" false }}
 enable = {{ $mihoto }}
 {{- if $mihoto }}
 tun = {{ promptBoolOnce . "features.mihoto.tun" "  · Enable TUN" false }}
 {{- end }}
 
-{{- $docker := promptBoolOnce . "features.docker.enable" "· Enable Docker" false }}
 [data.features.docker]
+{{- $docker := promptBoolOnce . "features.docker.enable" "· Enable Docker" false }}
 enable = {{ $docker }}
 {{- if $docker }}
 {{- $docker_swarm := promptBoolOnce . "features.docker.swarm.worker" "  · Join swarm" false }}
