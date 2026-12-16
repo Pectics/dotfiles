@@ -1,0 +1,31 @@
+encryption = "age"
+
+[age]
+identity = "{{ .chezmoi.homeDir }}/.config/chezmoi/age.txt"
+recipient = "age1ufd8xepzkur2fqt9ghtwy6kr78vrt8lmkfk29ctvwl6tldn09vssmf2ulj"
+
+[edit]
+apply = true
+
+[git]
+autoCommit = true
+autoPush = true
+
+{{- $mihoto := promptBoolOnce . "features.mihoto.enable" "· Enable mihoto" false }}
+[data.features.mihoto]
+enable = {{ $mihoto }}
+{{- if $mihoto }}
+tun = {{ promptBoolOnce . "features.mihoto.tun" "  · Enable TUN" false }}
+{{- end }}
+
+{{- $docker := promptBoolOnce . "features.docker.enable" "· Enable Docker" false }}
+[data.features.docker]
+enable = {{ $docker }}
+{{- if $docker }}
+{{- $docker_swarm := promptBoolOnce . "features.docker.swarm.worker" "  · Join swarm" false }}
+swarm.worker = {{ $docker_swarm }}
+{{- if $docker_swarm }}
+swarm.manager = {{ promptBoolOnce . "features.docker.swarm.manager" "  · Manage swarm" false }}
+{{- end }}
+{{- end }}
+

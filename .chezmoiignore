@@ -1,10 +1,10 @@
 README.md
 
-{{- if not .features.mihoto }}
+{{- if not .features.mihoto.enable }}
 .config/.etc/mihoto.toml
 {{- end }}
 
-{{- if not .features.docker_swarm_manager }}
+{{- if not (and .features.docker.enable .features.docker.swarm.worker .features.docker.swarm.manager) }}
 .config/.opt/stacks
 {{- end }}
 
