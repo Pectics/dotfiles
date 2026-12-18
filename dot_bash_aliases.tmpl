@@ -2,6 +2,13 @@
 case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
 alias cm="chezmoi"
 
+{{- if and .features.mihoto.enable (not .features.mihoto.tun) }}
+# Proxy settings
+export http_proxy=http://127.0.0.1:7890
+export https_proxy="$http_proxy"
+export no_proxy="localhost,127.0.0.1,::1,100.64.0.0/10"
+{{- end }}
+
 # Tailscale commands
 {{- if eq .chezmoi.os "linux" }}
   {{- if (.chezmoi.kernel.osrelease | lower | contains "microsoft") }}
@@ -10,7 +17,7 @@ _TS_BIN="tailscale.exe"
   {{- else }}
 _TS_BIN="tailscale"
   {{- end }}
-{{- end }}
+{{ end -}}
 
 ts() {
     case "$1${2:+ $2}" in
