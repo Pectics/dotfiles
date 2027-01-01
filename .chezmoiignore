@@ -4,6 +4,10 @@ README.md
 .config/.etc/mihoto.toml
 {{- end }}
 
+{{- if not (and .features.mihoto.enable (not .features.mihoto.tun)) }}
+.config/.etc/systemd/resolved.conf.d/90-mihomo.conf
+{{- end }}
+
 {{- if not (and .features.docker.enable .features.docker.swarm.worker .features.docker.swarm.manager) }}
 .config/.opt/stacks
 {{- end }}

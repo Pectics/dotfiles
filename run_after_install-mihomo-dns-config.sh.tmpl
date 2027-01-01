@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+src="$HOME/.config/.etc/systemd/resolved.conf.d/90-mihomo.conf"
+dst="/etc/systemd/resolved.conf.d/90-mihomo.conf"
+
+{{ if and .features.mihoto.enable (not .features.mihoto.tun) -}}
+[ -f "$src" ] || exit 0
+
+if sudo test -f "$dst" && sudo cmp -s "$src" "$dst"; then
+    exit 0
+fi
+
+sudo install -D -m 644 "$src" "$dst"
+sudo systemctl restart systemd-resolved
+{{ else -}}
+if [ -f "$src" ] && sudo test -f "$dst" && sudo cmp -s "$src" "$dst"; then
+    sudo rm "$dst"
+    sudo systemctl restart systemd-resolved
+fi
+{{ end -}}
